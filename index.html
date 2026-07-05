@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Runs before body parses: stop the browser from restoring the previous scroll position -->
+<script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
+<title>RENEW OWN DREAM × 夢の途中 ｜ 2026.07.30 (WED)</title>
+<meta name="description" content="1セメスターで出会えなかったもの、人、怠惰だった自分を再構築する時間。RENEW OWN DREAM × 夢の途中 — 2026年7月30日(水) 開催。" />
+
+<!-- OGP -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="RENEW OWN DREAM × 夢の途中" />
+<meta property="og:description" content="1セメスターを振り返り、来セメスターへ。自分自身と向き合う時間。2026.07.30 (WED)" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="theme-color" content="#b1420f" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+/* =========================================================
+   RENEW OWN DREAM — single-file event site
+   Design language: burnt-orange editorial / oversized type
+   ========================================================= */
+
+:root{
+  /* palette */
+  --deep:   #7c2b07;
+  --brand:  #b1420f;
+  --brand2: #c8541a;
+  --bright: #ee6a2c;
+  --cream:  #f3ebdd;
+  --cream2: #ede2d0;
+  --paper:  #fdf9f1;
+  --ink:    #201404;
+  --white:  #fef9f1;
+  --line:   rgba(255,247,236,.24);
+
+  /* type */
+  --disp: "Archivo", "Zen Kaku Gothic New", sans-serif;
+  --jp:   "Zen Kaku Gothic New", "Archivo", sans-serif;
+  --mono: "Space Mono", ui-monospace, monospace;
+
+  /* spacing scale (8pt) */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+
+  /* layout */
+  --pad: clamp(20px, 5vw, 72px);
+  --maxw: 1400px;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+
+*{ box-sizing:border-box; }
+*::selection{ background:var(--ink); color:var(--bright); }
+
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  margin:0;
+  font-family:var(--jp);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+
+/* diagonal-hatch texture used on the cream margins */
+.hatch{
+  background-image:repeating-linear-gradient(
+    -45deg, transparent 0 9px, rgba(124,43,7,.10) 9px 10px);
+}
+
+/* ---------- utility labels ---------- */
+.mono{ font-family:var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+.tag{
+  font-family:var(--mono); font-size:clamp(9px,1.1vw,12px); font-weight:700;
+  letter-spacing:.22em; text-transform:uppercase;
+}
+.tag::before{ content:"["; } .tag::after{ content:"]"; }
+
+/* =========================================================
+   PRELOADER
+   ========================================================= */
+#loader{
+  position:fixed; inset:0; z-index:9999;
+  background:var(--brand);
+  display:grid; place-items:center;
+  transition:opacity .6s var(--ease), visibility .6s;
+}
+#loader.done{ opacity:0; visibility:hidden; }
+.loader-word{
+  font-family:var(--disp); font-weight:900; color:var(--white);
+  font-size:clamp(40px,12vw,120px); letter-spacing:-.03em; line-height:1;
+  overflow:hidden;
+}
+.loader-word span{ display:inline-block; transform:translateY(110%); animation:lrise .7s var(--ease) forwards; }
+.loader-word span:nth-child(2){ animation-delay:.06s; }
+.loader-word span:nth-child(3){ animation-delay:.12s; }
+.loader-word span:nth-child(4){ animation-delay:.18s; }
+.loader-word span:nth-child(5){ animation-delay:.24s; }
+.loader-bar{
+  position:absolute; left:0; bottom:0; height:3px; background:var(--white);
+  width:0%; animation:lbar 1.15s var(--ease) forwards .15s;
+}
+@keyframes lrise{ to{ transform:translateY(0); } }
+@keyframes lbar{ to{ width:100%; } }
+
+/* =========================================================
+   FIXED CHROME (top-right grid + progress rail)
+   ========================================================= */
+.chrome{
+  position:fixed; top:var(--pad); right:var(--pad); z-index:120;
+  display:flex; align-items:center; gap:14px;
+}
+.brand-mark{
+  font-family:var(--disp); font-weight:900; font-size:15px; letter-spacing:.02em;
+  color:var(--ink); mix-blend-mode:multiply; display:none;
+}
+.grid-btn{
+  width:46px; height:46px; border-radius:12px; background:var(--bright);
+  border:none; cursor:pointer; display:grid; place-items:center;
+  box-shadow:0 8px 24px -8px rgba(124,43,7,.6);
+  transition:transform .35s var(--ease), background .3s;
+}
+.grid-btn:hover{ transform:translateY(-2px) rotate(45deg); background:var(--white); }
+.grid-btn:hover .dot{ background:var(--bright); }
+.grid-btn .grid-dots{ display:grid; grid-template-columns:repeat(2,1fr); gap:4px; }
+.dot{ width:6px; height:6px; border-radius:2px; background:var(--white); transition:background .3s; }
+
+/* scroll progress */
+#progress{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:var(--bright); z-index:130; transition:width .1s linear;
+}
+
+/* =========================================================
+   FRAME / PAGE SHELL
+   ========================================================= */
+.shell{ max-width:var(--maxw); margin-inline:auto; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  position:relative; min-height:100svh; padding:var(--pad);
+  display:flex; flex-direction:column;
+}
+.hero-card{
+  position:relative; flex:1; border-radius:22px; overflow:hidden;
+  background:
+    radial-gradient(120% 130% at 78% 12%, var(--brand2) 0%, var(--brand) 42%, var(--deep) 100%);
+  box-shadow:0 40px 80px -40px rgba(124,43,7,.7);
+  display:flex; isolation:isolate;
+}
+/* faint chevron watermark */
+.hero-card::after{
+  content:""; position:absolute; inset:0; z-index:0; opacity:.5; pointer-events:none;
+  background-image:
+    linear-gradient(115deg, transparent 46%, rgba(255,240,225,.05) 46% 47%, transparent 47%),
+    linear-gradient(115deg, transparent 52%, rgba(255,240,225,.05) 52% 53%, transparent 53%);
+}
+
+/* giant outline word bleeding behind everything */
+.hero-ghost{
+  position:absolute; z-index:0; left:-2vw; top:-4vw; pointer-events:none;
+  font-family:var(--disp); font-weight:900; line-height:.82;
+  font-size:clamp(120px, 27vw, 440px); letter-spacing:-.04em;
+  color:transparent; -webkit-text-stroke:1.5px rgba(255,244,232,.16);
+  white-space:nowrap;
+}
+.hero-ghost.b{ top:auto; bottom:-6vw; left:auto; right:-3vw; }
+
+/* portrait photo slot */
+.hero-photo{
+  position:absolute; z-index:1; right:clamp(-20px,3vw,80px); bottom:0;
+  width:clamp(300px, 46vw, 640px); height:88%;
+  align-self:flex-end;
+  display:grid; place-items:center; text-align:center;
+  border-radius:16px 16px 0 0;
+  background:
+    linear-gradient(180deg, rgba(255,235,220,.10), rgba(124,43,7,.28)),
+    repeating-linear-gradient(-45deg, rgba(255,244,232,.06) 0 12px, transparent 12px 24px);
+  border:1px dashed rgba(255,244,232,.35);
+  color:rgba(255,244,232,.85); overflow:hidden;
+}
+.hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:center; }
+.slot-hint{ font-family:var(--mono); font-size:12px; letter-spacing:.12em; padding:12px; }
+.slot-hint b{ display:block; font-size:22px; letter-spacing:.06em; margin-bottom:6px; }
+
+/* headline block */
+.hero-inner{
+  position:relative; z-index:2; padding:clamp(22px,4vw,60px);
+  display:flex; flex-direction:column; justify-content:center; gap:clamp(18px,2.5vw,30px);
+  max-width:min(92%, 780px);
+}
+.hero-eyebrow{ color:var(--white); opacity:.9; display:flex; gap:14px; align-items:center; }
+.hero-eyebrow .rule{ height:1px; width:44px; background:var(--line); }
+
+.hero-title{
+  font-family:var(--disp); font-weight:900; color:var(--white);
+  font-size:clamp(46px, 9.2vw, 132px); line-height:.9; letter-spacing:-.035em;
+  text-transform:uppercase; margin:0;
+}
+.hero-title .ln{ display:block; overflow:hidden; }
+.hero-title .ln > span{ display:inline-block; transform:translateY(110%); }
+.reveal-line .ln > span{ transition:transform .9s var(--ease); }
+.hero.in .hero-title .ln > span{ transform:translateY(0); }
+.hero-title .jp{
+  font-family:var(--jp); font-weight:900; letter-spacing:.02em; font-size:.5em;
+  color:var(--bright); text-transform:none;
+}
+.hero-sub{
+  color:rgba(255,247,236,.92); font-size:clamp(14px,1.5vw,18px); font-weight:500;
+  max-width:34ch; margin:0;
+}
+.hero-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:20px; }
+.hero-date{ font-family:var(--disp); font-weight:800; color:var(--white); font-size:clamp(18px,2.4vw,26px); letter-spacing:.02em; }
+.hero-date small{ display:block; font-family:var(--mono); font-size:11px; letter-spacing:.2em; opacity:.7; font-weight:400; }
+
+/* CTA button */
+.btn{
+  --bg:var(--bright); --fg:var(--ink);
+  position:relative; display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--disp); font-weight:800; font-size:clamp(14px,1.5vw,17px);
+  padding:16px 26px; border-radius:100px; background:var(--bg); color:var(--fg);
+  border:none; cursor:pointer; overflow:hidden; letter-spacing:.02em;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  will-change:transform;
+}
+.btn .arw{ transition:transform .35s var(--ease); }
+.btn:hover{ box-shadow:0 16px 34px -12px rgba(0,0,0,.5); }
+.btn:hover .arw{ transform:translateX(6px); }
+.btn::before{
+  content:""; position:absolute; inset:0; background:var(--white);
+  transform:translateY(101%); transition:transform .4s var(--ease); z-index:0;
+}
+.btn:hover::before{ transform:translateY(0); }
+.btn > *{ position:relative; z-index:1; }
+
+/* hero bottom bar: scroll + bracket tags */
+.hero-foot{
+  position:absolute; z-index:2; left:0; right:0; bottom:0;
+  padding:clamp(18px,3vw,34px) clamp(22px,4vw,60px);
+  display:flex; justify-content:space-between; align-items:flex-end; gap:16px;
+  color:var(--white); pointer-events:none;
+}
+.scroll-ind{ display:flex; align-items:center; gap:12px; pointer-events:auto; }
+.scroll-ind .dwn{
+  width:34px; height:34px; border:1px solid var(--line); border-radius:50%;
+  display:grid; place-items:center;
+}
+.scroll-ind .dwn svg{ animation:bob 1.8s var(--ease) infinite; }
+@keyframes bob{ 0%,100%{ transform:translateY(-3px); } 50%{ transform:translateY(3px); } }
+.hero-brackets{ display:flex; gap:clamp(16px,3vw,48px); color:rgba(255,247,236,.85); }
+
+/* =========================================================
+   MARQUEE
+   ========================================================= */
+.marquee{
+  background:var(--ink); color:var(--cream); overflow:hidden;
+  padding:20px 0; border-block:1px solid rgba(255,255,255,.08);
+}
+.marquee-track{ display:flex; width:max-content; gap:48px; animation:scrollx 26s linear infinite; }
+.marquee:hover .marquee-track{ animation-play-state:paused; }
+.marquee-track span{
+  font-family:var(--disp); font-weight:900; font-size:clamp(26px,4vw,54px);
+  letter-spacing:-.02em; text-transform:uppercase; white-space:nowrap; display:flex; align-items:center; gap:48px;
+}
+.marquee-track span::after{ content:"✦"; color:var(--bright); font-size:.6em; }
+@keyframes scrollx{ to{ transform:translateX(-50%); } }
+
+/* =========================================================
+   SECTION SHELL
+   ========================================================= */
+section.block{ padding:clamp(56px,9vw,140px) var(--pad); position:relative; }
+.sec-head{ display:flex; align-items:baseline; gap:18px; margin-bottom:clamp(28px,5vw,60px); flex-wrap:wrap; }
+.sec-index{ font-family:var(--mono); font-size:13px; color:var(--brand); letter-spacing:.1em; }
+.sec-title{
+  font-family:var(--disp); font-weight:900; letter-spacing:-.02em; line-height:1.02;
+  font-size:clamp(30px,5.5vw,64px); margin:0; color:var(--ink);
+}
+.sec-title .jp{ font-family:var(--jp); }
+
+/* reveal on scroll */
+.rise{ opacity:0; transform:translateY(34px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.rise.in{ opacity:1; transform:none; }
+.rise.d1{ transition-delay:.08s; } .rise.d2{ transition-delay:.16s; }
+.rise.d3{ transition-delay:.24s; } .rise.d4{ transition-delay:.32s; }
+
+/* scroll-linked parallax (opacity handled here, translateY driven by JS) */
+.para{ opacity:0; transition:opacity .9s var(--ease); will-change:transform, opacity; }
+.para.in{ opacity:1; }
+
+/* ABOUT */
+.about{ background:var(--paper); }
+.about-grid{ display:grid; grid-template-columns:1fr; gap:clamp(28px,5vw,64px); }
+.about-lead{
+  font-family:var(--disp); font-weight:800; font-size:clamp(22px,3.4vw,40px);
+  line-height:1.35; letter-spacing:-.01em; color:var(--ink); max-width:20ch;
+}
+.about-lead em{ color:var(--brand); font-style:normal; }
+.about-body p{ font-size:clamp(15px,1.5vw,18px); color:#4a3a26; max-width:60ch; }
+.about-body p + p{ margin-top:1.1em; }
+.callout{
+  margin-top:var(--s4); padding:clamp(20px,3vw,32px); border-radius:16px;
+  background:var(--brand); color:var(--white); position:relative; overflow:hidden;
+}
+.callout .tag{ color:var(--bright); }
+.callout h4{ font-family:var(--disp); font-weight:800; font-size:clamp(17px,2vw,22px); margin:.4em 0 .5em; }
+.callout p{ margin:0; color:rgba(255,247,236,.9); font-size:15px; max-width:52ch; }
+.callout::after{
+  content:"02"; position:absolute; right:-6px; bottom:-30px; font-family:var(--disp);
+  font-weight:900; font-size:170px; color:rgba(255,255,255,.07); line-height:1;
+}
+@media(min-width:900px){ .about-grid{ grid-template-columns:.9fr 1.1fr; align-items:start; } }
+
+/* FEELINGS (cards) */
+.feelings{ background:var(--cream2); }
+.card-grid{
+  display:grid; gap:14px;
+  grid-template-columns:repeat(2,1fr);
+}
+@media(min-width:680px){ .card-grid{ grid-template-columns:repeat(2,1fr); } }
+@media(min-width:960px){ .card-grid{ grid-template-columns:repeat(4,1fr); } }
+.fcard{
+  background:var(--paper); border-radius:16px; padding:22px 20px 24px;
+  border:1px solid rgba(124,43,7,.10);
+  display:flex; flex-direction:column; gap:14px; min-height:150px;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease), background .4s;
+}
+.fcard:hover{ transform:translateY(-6px); box-shadow:0 22px 40px -24px rgba(124,43,7,.55); background:var(--white); }
+.fcard .ic{
+  width:44px; height:44px; border-radius:12px; background:var(--brand); color:var(--white);
+  display:grid; place-items:center; transition:background .4s, transform .4s var(--ease);
+}
+.fcard:hover .ic{ background:var(--bright); transform:rotate(-6deg); }
+.fcard .n{ font-family:var(--mono); font-size:11px; color:var(--brand); letter-spacing:.1em; }
+.fcard p{ margin:0; font-weight:700; font-size:clamp(14px,1.5vw,16px); line-height:1.5; color:var(--ink); }
+.feelings-foot{
+  margin-top:clamp(28px,5vw,48px); text-align:center;
+  font-family:var(--disp); font-weight:800; font-size:clamp(18px,2.6vw,30px); color:var(--brand);
+}
+
+/* FLOW */
+.flow{ background:var(--ink); color:var(--cream); }
+.flow .sec-title,.flow .sec-index{ color:var(--cream); }
+.flow .sec-index{ color:var(--bright); }
+.flow-grid{ display:grid; gap:18px; grid-template-columns:1fr; }
+@media(min-width:820px){ .flow-grid{ grid-template-columns:1fr 1fr; } }
+.phase{
+  border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:clamp(24px,3.5vw,40px);
+  position:relative; overflow:hidden; background:rgba(255,255,255,.02);
+  transition:border-color .4s, background .4s;
+}
+.phase:hover{ border-color:var(--bright); background:rgba(238,106,44,.06); }
+.phase .pnum{
+  font-family:var(--disp); font-weight:900; font-size:clamp(52px,8vw,96px); line-height:.9;
+  color:transparent; -webkit-text-stroke:1.5px var(--bright); letter-spacing:-.03em;
+}
+.phase h3{ font-family:var(--jp); font-weight:900; font-size:clamp(19px,2.4vw,26px); margin:14px 0 12px; color:var(--white); }
+.phase p{ margin:0; color:rgba(255,247,236,.72); font-size:clamp(14px,1.4vw,16px); max-width:44ch; }
+.phase .badge{ position:absolute; top:24px; right:24px; color:var(--bright); }
+
+/* DETAILS table */
+.details{ background:var(--brand); color:var(--white); }
+.details .sec-title,.details .sec-index{ color:var(--white); }
+.details .sec-index{ color:var(--ink); }
+.dtable{ border-top:1px solid var(--line); }
+.drow{
+  display:grid; grid-template-columns:1fr; gap:2px;
+  padding:clamp(16px,2.4vw,26px) 0; border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.drow dt{ font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,247,236,.75); }
+.drow dd{ margin:0; font-family:var(--disp); font-weight:800; font-size:clamp(17px,2.2vw,26px); letter-spacing:-.01em; }
+.drow dd small{ font-family:var(--jp); font-weight:500; font-size:14px; opacity:.8; letter-spacing:0; }
+@media(min-width:720px){ .drow{ grid-template-columns:200px 1fr; gap:24px; } }
+
+/* SPONSOR */
+.sponsor{ background:var(--paper); }
+.sponsor-grid{ display:grid; gap:clamp(24px,4vw,52px); grid-template-columns:1fr; align-items:center; }
+@media(min-width:880px){ .sponsor-grid{ grid-template-columns:1fr 1fr; } }
+.sponsor-photo{
+  aspect-ratio:4/3; border-radius:18px; overflow:hidden; position:relative;
+  background:linear-gradient(160deg,#123, #061318);
+  display:grid; place-items:center; text-align:center; color:rgba(255,255,255,.8);
+  border:1px dashed rgba(255,255,255,.25);
+}
+.sponsor-photo img{ width:100%; height:100%; object-fit:cover; }
+.sponsor-copy .tag{ color:var(--brand); }
+.sponsor-copy h3{ font-family:var(--disp); font-weight:900; font-size:clamp(26px,4vw,46px); margin:.3em 0; color:var(--ink); letter-spacing:-.01em; }
+.sponsor-copy h3 .jp{ font-family:var(--jp); }
+.sponsor-copy p{ color:#4a3a26; max-width:46ch; font-size:clamp(15px,1.5vw,17px); }
+.sponsor-copy .ig{
+  display:inline-flex; align-items:center; gap:10px; margin-top:var(--s3);
+  font-family:var(--mono); font-size:13px; letter-spacing:.06em; color:var(--brand);
+  border-bottom:1px solid var(--brand); padding-bottom:3px; transition:gap .3s var(--ease);
+}
+.sponsor-copy .ig:hover{ gap:16px; }
+
+/* FINAL CTA */
+.finalcta{
+  background:
+    radial-gradient(120% 140% at 20% 10%, var(--brand2), var(--brand) 46%, var(--deep));
+  color:var(--white); text-align:center; position:relative; overflow:hidden;
+}
+.finalcta .ghost{
+  position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  font-family:var(--disp); font-weight:900; font-size:clamp(90px,22vw,320px);
+  color:rgba(255,244,232,.06); letter-spacing:-.04em; white-space:nowrap;
+}
+.finalcta-inner{ position:relative; z-index:1; max-width:800px; margin-inline:auto; }
+.finalcta h2{
+  font-family:var(--jp); font-weight:900; font-size:clamp(26px,5vw,56px);
+  line-height:1.25; margin:0 0 var(--s2); letter-spacing:-.01em;
+}
+.finalcta .note{ font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:rgba(255,247,236,.75); margin-top:var(--s3); }
+.finalcta .btn{ --bg:var(--white); --fg:var(--brand); font-size:clamp(15px,1.8vw,19px); padding:20px 40px; }
+.finalcta .btn::before{ background:var(--ink); }
+.finalcta .btn:hover{ --fg:var(--white); }
+
+/* FOOTER */
+footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) var(--pad) 40px; }
+.foot-grid{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px; align-items:flex-start; }
+.foot-logo{ font-family:var(--disp); font-weight:900; font-size:clamp(30px,6vw,64px); letter-spacing:-.03em; line-height:.95; }
+.foot-logo span{ color:var(--bright); }
+.foot-links{ display:flex; flex-direction:column; gap:12px; font-family:var(--mono); font-size:13px; letter-spacing:.06em; }
+.foot-links a{ display:inline-flex; align-items:center; gap:8px; opacity:.8; transition:opacity .3s, gap .3s; }
+.foot-links a:hover{ opacity:1; gap:12px; color:var(--bright); }
+.foot-bottom{
+  margin-top:clamp(36px,6vw,64px); padding-top:24px; border-top:1px solid rgba(255,255,255,.12);
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:rgba(255,247,236,.55);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:760px){
+  .hero-photo{ opacity:.5; width:64vw; height:70%; }
+  .hero-inner{ max-width:100%; }
+  .hero-brackets{ display:none; }
+  .brand-mark{ display:none; }
+}
+@media (max-width:420px){
+  .hero-photo{ display:none; }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  .rise{ opacity:1 !important; transform:none !important; }
+  .para{ opacity:1 !important; transform:none !important; }
+  .hero-title .ln > span{ transform:none !important; }
+  .marquee-track{ animation:none; }
+  .scroll-ind .dwn svg{ animation:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-word">
+    <span>D</span><span>R</span><span>E</span><span>A</span><span>M</span>
+  </div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- ============ FIXED CHROME ============ -->
+<div id="progress"></div>
+<div class="chrome">
+  <span class="brand-mark">R.O.D</span>
+  <a href="#apply" class="grid-btn" aria-label="参加を申し込む">
+    <span class="grid-dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>
+  </a>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero reveal-line" id="hero">
+  <div class="hero-card shell">
+    <div class="hero-ghost" aria-hidden="true">RENEW</div>
+    <div class="hero-ghost b" aria-hidden="true">DREAM</div>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow mono tag">APU · 全2回シリーズ 第1回</div>
+      <h1 class="hero-title">
+        <span class="ln"><span>RENEW</span></span>
+        <span class="ln"><span>YOUR DREAM</span></span>
+        <span class="ln"><span class="jp">× 夢の途中</span></span>
+      </h1>
+      <p class="hero-sub">1セメスターで出会えなかったもの、人、怠惰だった自分を再構築する時間。</p>
+      <div class="hero-meta">
+        <div class="hero-date">2026.07.30 <small>WEDNESDAY</small></div>
+        <a class="btn" href="#apply">参加してみる <span class="arw" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <a class="scroll-ind mono" href="#about" aria-label="スクロールして続きを見る">
+        <span class="dwn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        <span class="tag">SCROLL DOWN</span>
+      </a>
+      <div class="hero-brackets">
+        <span class="tag">RENEW</span>
+        <span class="tag">REFLECT</span>
+        <span class="tag">RESTART</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>RENEW OWN DREAM</span><span>夢の途中</span><span>2026.07.30 WED</span><span>APU</span>
+    <span>RENEW OWN DREAM</span><span>夢の途中</span><span>2026.07.30 WED</span><span>APU</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="block about" id="about">
+  <div class="shell">
+    <div class="sec-head para" data-speed="0.06">
+      <span class="sec-index">[01]</span>
+      <h2 class="sec-title jp">このイベントについて</h2>
+    </div>
+    <div class="about-grid">
+      <p class="about-lead para" data-speed="0.11">あのとき描いていた<em>小さな夢</em>に、自分は何ができただろう？</p>
+      <div class="about-body">
+        <p class="rise d1">入学してから、もうすぐ1セメスターが終わろうとしています。あのとき描いていた目標や、心の中にあった小さな夢。それに対して、自分は何ができただろう？</p>
+        <p class="rise d2">このイベントは、1セメスターを振り返りながら、来セメスターにむけてより効果的な日々を送れるように、あらゆる APU のよさをみんなで共有するための時間です。全2回シリーズの1回目として開催します。</p>
+        <div class="callout rise d3">
+          <span class="tag">NEXT — 2nd Session</span>
+          <h4>2回目は夏休み明け。外部ゲストを招いて。</h4>
+          <p>さらに刺激的な回にする予定です。まずはこの1回目で、自分自身と向き合うところから始めましょう。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEELINGS ============ -->
+<section class="block feelings" id="feelings">
+  <div class="shell">
+    <div class="sec-head rise">
+      <span class="sec-index">[02]</span>
+      <h2 class="sec-title jp">こんな気持ち、ありませんか？</h2>
+    </div>
+    <div class="card-grid" id="cardGrid"><!-- injected by JS --></div>
+    <p class="feelings-foot rise">一つでも当てはまったら、あなたのための時間です。</p>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<section class="block flow" id="flow">
+  <div class="shell">
+    <div class="sec-head rise">
+      <span class="sec-index">[03]</span>
+      <h2 class="sec-title">当日の流れ <span class="jp"></span></h2>
+    </div>
+    <div class="flow-grid">
+      <article class="phase rise d1">
+        <span class="badge tag">Phase</span>
+        <div class="pnum">01</div>
+        <h3>振り返りフェーズ</h3>
+        <p>自己紹介から始まり、APU でやってきたこと・やりたかったことをシェア。1セメスターで取り組んできたことをグループで共有し、使ってきたリソースをホワイトボードに書き出しながら整理します。他の人の話を聞くことで、新しい視点や価値観に出会えるはずです。</p>
+      </article>
+      <article class="phase rise d2">
+        <span class="badge tag">Phase</span>
+        <div class="pnum">02</div>
+        <h3>ワクワク発見フェーズ</h3>
+        <p>来セメスター、APU が持っているリソースをどう使っていくかを一緒に考えます。そして最後に、自分自身の次の目標を言葉にしていきます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAILS ============ -->
+<section class="block details" id="details">
+  <div class="shell">
+    <div class="sec-head rise">
+      <span class="sec-index">[04]</span>
+      <h2 class="sec-title jp">開催概要</h2>
+    </div>
+    <dl class="dtable">
+      <div class="drow rise"><dt>Date / 日程</dt><dd>2026.07.30 <small>（水） WED</small></dd></div>
+      <div class="drow rise"><dt>Place / 場所</dt><dd>調整中 <small>決定次第お知らせします</small></dd></div>
+      <div class="drow rise"><dt>For / 対象</dt><dd>1セメスターの学生</dd></div>
+      <div class="drow rise"><dt>Capacity / 定員</dt><dd>20–30 <small>名程度</small></dd></div>
+      <div class="drow rise"><dt>Fee / 参加費</dt><dd>無料 <small>軽食・飲み物をご用意予定</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ SPONSOR ============ -->
+<section class="block sponsor" id="sponsor">
+  <div class="shell">
+    <div class="sec-head rise">
+      <span class="sec-index">[05]</span>
+      <h2 class="sec-title jp">今回のイベントを応援してくれるお店</h2>
+    </div>
+    <div class="sponsor-grid">
+      <!-- PHOTO SLOT ②: 協賛店舗「夢を語れ」写真。<img> の src を差し替えてください -->
+      <figure class="sponsor-photo rise">
+        <img src="yumewokatare.jpg" alt="夢を語れ 店舗外観（夜）" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <figcaption class="slot-hint" style="display:none"><b>夢を語れ</b>店舗写真をここに<br>(yumewokatare.jpg を配置)</figcaption>
+      </figure>
+      <div class="sponsor-copy rise d1">
+        <span class="tag">Special Thanks</span>
+        <h3>夢を語れ<span class="jp"></span></h3>
+        <p>「夢を語れ」さんに、今回のイベント趣旨に共感いただき、ご協力をいただけることになりました。目標や夢について語り合う今回のイベントに、ぴったりのお店です。</p>
+        <a class="ig" href="https://www.instagram.com/yume_bep?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@yume_bep on Instagram →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="block finalcta" id="apply">
+  <div class="ghost" aria-hidden="true">DREAM</div>
+  <div class="finalcta-inner">
+    <span class="tag rise" style="color:var(--bright)">Join Us</span>
+    <h2 class="rise d1">あなたの夢、<br>一緒に見つけませんか？</h2>
+    <a class="btn rise d2" href="https://forms.gle/ZTsmBkorZQv9KV437" target="_blank" rel="noopener">参加を申し込む <span class="arw" aria-hidden="true">→</span></a>
+    <p class="note rise d3">定員になり次第、締め切らせていただきます。お早めにお申し込みください。</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="shell">
+    <div class="foot-grid">
+      <div class="foot-logo">RENEW<br>YOUR <span>DREAM</span></div>
+      <nav class="foot-links" aria-label="フッターリンク">
+        <a href="#about">→ このイベントについて</a>
+        <a href="#details">→ 開催概要</a>
+        <a href="https://www.instagram.com/yume_bep?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">→ 協力店舗「夢を語れ」</a>
+        <a href="https://forms.gle/ZTsmBkorZQv9KV437" target="_blank" rel="noopener">→ 参加を申し込む</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 夢を語れナイト実行委員会</span>
+      <span>2026.07.30 (WED) — APU</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- always start at the top (disable browser scroll restoration) ---- */
+  /* behavior:"instant" bypasses the global scroll-behavior:smooth so the jump
+     to the top is immediate and can't be overridden mid-animation. We also PIN
+     the scroll to the top while the full-screen loader overlay is visible, so no
+     late scroll-restoration (browser or host) can win the race. */
+  function toTop(){ try{ window.scrollTo({top:0,left:0,behavior:"instant"}); }catch(e){ window.scrollTo(0,0); } }
+  if("scrollRestoration" in history){ history.scrollRestoration = "manual"; }
+  toTop();
+  document.addEventListener("DOMContentLoaded", toTop);
+  var pinTop = setInterval(toTop, 40);
+  function releasePin(){ if(pinTop){ clearInterval(pinTop); pinTop = null; } }
+  setTimeout(releasePin, 3000); /* safety: never pin longer than 3s */
+
+  /* ---- preloader ---- */
+  function dismissLoader(){
+    toTop();
+    releasePin();
+    var l = document.getElementById("loader");
+    if(l) l.classList.add("done");
+    var hero = document.getElementById("hero");
+    if(hero) hero.classList.add("in");
+  }
+  window.addEventListener("load", function(){
+    toTop();
+    setTimeout(dismissLoader, reduce ? 0 : 1100);
+  });
+
+  /* ---- feelings cards (data-driven so icons stay consistent) ---- */
+  var feelings = [
+    {t:"来セメでの目標を見つけたい", i:'<path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/>'},
+    {t:"なんだかワクワクしたい", i:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>'},
+    {t:"一緒に頑張れる仲間がほしい", i:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a5 5 0 0 1 7 0"/>'},
+    {t:"最近ちょっとマンネリ気味", i:'<path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 20v-4h4"/>'},
+    {t:"何か新しいことに挑戦したい", i:'<path d="M5 21V3"/><path d="M5 4h12l-2.5 4L17 12H5"/>'},
+    {t:"国際生ともっと話してみたい", i:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'},
+    {t:"誰かの話を聞いて刺激をもらいたい", i:'<path d="M4 6h16v10H8l-4 4z"/>'},
+    {t:"入学時の目標が、少し薄れてきた", i:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>'}
+  ];
+  var grid = document.getElementById("cardGrid");
+  if(grid){
+    feelings.forEach(function(f, idx){
+      var el = document.createElement("div");
+      el.className = "fcard rise d" + ((idx%4)+1);
+      el.innerHTML =
+        '<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+f.i+'</svg></span>'+
+        '<span class="n">'+String(idx+1).padStart(2,"0")+'</span>'+
+        '<p>'+f.t+'</p>';
+      grid.appendChild(el);
+    });
+  }
+
+  /* ---- scroll reveal (rise + parallax fade-in) ---- */
+  var rises = document.querySelectorAll(".rise, .para");
+  if("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
+    rises.forEach(function(el){ io.observe(el); });
+  } else {
+    rises.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- scroll progress bar + hero title scale ---- */
+  var bar = document.getElementById("progress");
+  var heroTitle = document.querySelector(".hero-title");
+  if(heroTitle){ heroTitle.style.transformOrigin = "left top"; heroTitle.style.willChange = "transform"; }
+  var paras = Array.prototype.slice.call(document.querySelectorAll(".para"));
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var h = document.documentElement;
+      var vh = h.clientHeight;
+      var p = h.scrollTop / (h.scrollHeight - vh);
+      if(bar) bar.style.width = (p*100).toFixed(2) + "%";
+
+      /* hero title grows subtly while scrolling through the first viewport */
+      if(heroTitle && !reduce){
+        var hp = Math.min(h.scrollTop / vh, 1);
+        heroTitle.style.transform = "scale(" + (1 + hp * 0.14).toFixed(4) + ")";
+      }
+
+      /* faint upward parallax on About heading + subtitle */
+      if(!reduce){
+        for(var i=0;i<paras.length;i++){
+          var el = paras[i];
+          var r = el.getBoundingClientRect();
+          if(r.top < vh && r.bottom > 0){
+            var speed = parseFloat(el.getAttribute("data-speed")) || 0.08;
+            var ty = (r.top - vh) * speed;      /* rises upward as you scroll down */
+            el.style.transform = "translate3d(0," + ty.toFixed(1) + "px,0)";
+          }
+        }
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---- magnetic CTA buttons (pointer only, motion-safe) ---- */
+  if(!reduce && window.matchMedia("(pointer:fine)").matches){
+    document.querySelectorAll(".btn").forEach(function(btn){
+      btn.addEventListener("mousemove", function(e){
+        var r = btn.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width/2;
+        var y = e.clientY - r.top - r.height/2;
+        btn.style.transform = "translate(" + x*0.18 + "px," + y*0.28 + "px)";
+      });
+      btn.addEventListener("mouseleave", function(){ btn.style.transform = ""; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
