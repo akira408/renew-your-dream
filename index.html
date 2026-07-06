@@ -263,6 +263,27 @@ a{ color:inherit; text-decoration:none; }
 .hero-brackets{ display:flex; gap:clamp(16px,3vw,48px); color:rgba(255,247,236,.85); }
 
 /* =========================================================
+   STICKY CTA — always reachable while scrolling
+   ========================================================= */
+.sticky-cta{
+  position:fixed; left:0; right:0; bottom:0; z-index:110;
+  display:flex; justify-content:center;
+  padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom, 0px));
+  opacity:0; visibility:hidden; transform:translateY(16px);
+  transition:opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;
+  pointer-events:none;
+}
+.sticky-cta.show{ opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; }
+.sticky-cta .btn{
+  pointer-events:auto; width:100%; max-width:360px; justify-content:center;
+  box-shadow:0 14px 34px -10px rgba(20,10,2,.55);
+}
+@media(min-width:720px){
+  .sticky-cta{ justify-content:flex-end; padding:0 var(--pad) calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .sticky-cta .btn{ width:auto; }
+}
+
+/* =========================================================
    MARQUEE
    ========================================================= */
 .marquee{
@@ -383,7 +404,11 @@ section.block{ padding:clamp(56px,9vw,140px) var(--pad); position:relative; }
 .drow dt{ font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,247,236,.75); }
 .drow dd{ margin:0; font-family:var(--disp); font-weight:800; font-size:clamp(17px,2.2vw,26px); letter-spacing:-.01em; }
 .drow dd small{ font-family:var(--jp); font-weight:500; font-size:14px; opacity:.8; letter-spacing:0; }
-@media(min-width:720px){ .drow{ grid-template-columns:200px 1fr; gap:24px; } }
+.drow dd .time{ display:block; margin-top:6px; }
+@media(min-width:720px){
+  .drow{ grid-template-columns:200px 1fr; gap:24px; }
+  .drow dd .time{ display:inline-block; margin-top:0; margin-left:.6em; }
+}
 
 /* SPONSOR */
 .sponsor{ background:var(--paper); }
@@ -395,7 +420,10 @@ section.block{ padding:clamp(56px,9vw,140px) var(--pad); position:relative; }
   display:grid; place-items:center; text-align:center; color:rgba(255,255,255,.8);
   border:1px dashed rgba(255,255,255,.25);
 }
-.sponsor-photo img{ width:100%; height:100%; object-fit:cover; }
+.sponsor-photo img{
+  position:absolute; left:-4%; top:-17%; width:108%; height:134%;
+  object-fit:cover; will-change:transform; transform:translateZ(0);
+}
 .sponsor-copy .tag{ color:var(--brand); }
 .sponsor-copy h3{ font-family:var(--disp); font-weight:900; font-size:clamp(26px,4vw,46px); margin:.3em 0; color:var(--ink); letter-spacing:-.01em; }
 .sponsor-copy h3 .jp{ font-family:var(--jp); }
@@ -502,8 +530,8 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
       </h1>
       <p class="hero-sub">1セメスターで出会えなかったもの、人、怠惰だった自分を再構築する時間。</p>
       <div class="hero-meta">
-        <div class="hero-date">2026.07.30 <small>WEDNESDAY</small></div>
-        <a class="btn" href="#apply">参加してみる <span class="arw" aria-hidden="true">→</span></a>
+        <div class="hero-date">2026.07.30 <small>WEDNESDAY</small><small>18:00 - 20:00</small></div>
+        <a class="btn" href="https://forms.gle/ZTsmBkorZQv9KV437" target="_blank" rel="noopener">参加してみる <span class="arw" aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -520,6 +548,11 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
     </div>
   </div>
 </header>
+
+<!-- ============ STICKY CTA (always visible while scrolling) ============ -->
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn" href="https://forms.gle/ZTsmBkorZQv9KV437" target="_blank" rel="noopener">参加してみる <span class="arw" aria-hidden="true">→</span></a>
+</div>
 
 <!-- ============ MARQUEE ============ -->
 <div class="marquee" aria-hidden="true">
@@ -539,9 +572,9 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
     <div class="about-grid">
       <p class="about-lead para" data-speed="0.11">あのとき描いていた<em>小さな夢</em>に、自分は何ができただろう？</p>
       <div class="about-body">
-        <p class="rise d1">入学してから、もうすぐ1セメスターが終わろうとしています。あのとき描いていた目標や、心の中にあった小さな夢。それに対して、自分は何ができただろう？</p>
-        <p class="rise d2">このイベントは、1セメスターを振り返りながら、来セメスターにむけてより効果的な日々を送れるように、あらゆる APU のよさをみんなで共有するための時間です。全2回シリーズの1回目として開催します。</p>
-        <div class="callout rise d3">
+        <p class="para" data-speed="0.09">入学してから、もうすぐ1セメスターが終わろうとしています。あのとき描いていた目標や、心の中にあった小さな夢。それに対して、自分は何ができただろう？</p>
+        <p class="para" data-speed="0.07">このイベントは、1セメスターを振り返りながら、来セメスターにむけてより効果的な日々を送れるように、あらゆる APU のよさをみんなで共有するための時間です。全2回シリーズの1回目として開催します。</p>
+        <div class="callout para" data-speed="0.05">
           <span class="tag">NEXT — 2nd Session</span>
           <h4>2回目は夏休み明け。外部ゲストを招いて。</h4>
           <p>さらに刺激的な回にする予定です。まずはこの1回目で、自分自身と向き合うところから始めましょう。</p>
@@ -595,11 +628,11 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
       <h2 class="sec-title jp">開催概要</h2>
     </div>
     <dl class="dtable">
-      <div class="drow rise"><dt>Date / 日程</dt><dd>2026.07.30 <small>（水） WED</small></dd></div>
+      <div class="drow rise"><dt>Date / 日程</dt><dd>2026.07.30 <small>（水） WED</small><small class="time">18:00 - 20:00</small></dd></div>
       <div class="drow rise"><dt>Place / 場所</dt><dd>調整中 <small>決定次第お知らせします</small></dd></div>
       <div class="drow rise"><dt>For / 対象</dt><dd>1セメスターの学生</dd></div>
       <div class="drow rise"><dt>Capacity / 定員</dt><dd>20–30 <small>名程度</small></dd></div>
-      <div class="drow rise"><dt>Fee / 参加費</dt><dd>無料 <small>軽食・飲み物をご用意予定</small></dd></div>
+      <div class="drow rise"><dt>Fee / 参加費</dt><dd>無料</dd></div>
     </dl>
   </div>
 </section>
@@ -614,13 +647,13 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
     <div class="sponsor-grid">
       <!-- PHOTO SLOT ②: 協賛店舗「夢を語れ」写真。<img> の src を差し替えてください -->
       <figure class="sponsor-photo rise">
-        <img src="yumewokatare.jpg" alt="夢を語れ 店舗外観（夜）" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <img id="sponsorPhoto" src="yumewokatare.jpg" alt="夢を語れ 店舗外観（夜）" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
         <figcaption class="slot-hint" style="display:none"><b>夢を語れ</b>店舗写真をここに<br>(yumewokatare.jpg を配置)</figcaption>
       </figure>
       <div class="sponsor-copy rise d1">
         <span class="tag">Special Thanks</span>
-        <h3>夢を語れ<span class="jp"></span></h3>
-        <p>「夢を語れ」さんに、今回のイベント趣旨に共感いただき、ご協力をいただけることになりました。目標や夢について語り合う今回のイベントに、ぴったりのお店です。</p>
+        <h3>夢の途中<span class="jp">（夢を語れ）</span></h3>
+        <p>「夢の途中」さんに、今回のイベント趣旨に共感いただき、ご協力をいただけることになりました。目標や夢について語り合う今回のイベントに、ぴったりのお店です。</p>
         <a class="ig" href="https://www.instagram.com/yume_bep?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@yume_bep on Instagram →</a>
       </div>
     </div>
@@ -728,10 +761,30 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
 
   /* ---- scroll progress bar + hero title scale ---- */
   var bar = document.getElementById("progress");
+  var heroEl = document.getElementById("hero");
   var heroTitle = document.querySelector(".hero-title");
   if(heroTitle){ heroTitle.style.transformOrigin = "left top"; heroTitle.style.willChange = "transform"; }
   var paras = Array.prototype.slice.call(document.querySelectorAll(".para"));
+  var spImg = document.getElementById("sponsorPhoto");
+  var spFrame = spImg ? spImg.parentElement : null;
   var ticking = false;
+
+  /* ---- sticky CTA: visible once past the hero, hidden over the dedicated final CTA ---- */
+  var stickyCta = document.getElementById("stickyCta");
+  var applySection = document.getElementById("apply");
+  var applyInView = false;
+  if(stickyCta && applySection && "IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      applyInView = entries[0].isIntersecting;
+      updateStickyCta();
+    }, {threshold:.15}).observe(applySection);
+  }
+  function updateStickyCta(){
+    if(!stickyCta || !heroEl) return;
+    var pastHero = heroEl.getBoundingClientRect().bottom < 80;
+    stickyCta.classList.toggle("show", pastHero && !applyInView);
+  }
+
   function onScroll(){
     if(ticking) return; ticking = true;
     requestAnimationFrame(function(){
@@ -739,6 +792,7 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
       var vh = h.clientHeight;
       var p = h.scrollTop / (h.scrollHeight - vh);
       if(bar) bar.style.width = (p*100).toFixed(2) + "%";
+      updateStickyCta();
 
       /* hero title grows subtly while scrolling through the first viewport */
       if(heroTitle && !reduce){
@@ -756,6 +810,18 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
             var ty = (r.top - vh) * speed;      /* rises upward as you scroll down */
             el.style.transform = "translate3d(0," + ty.toFixed(1) + "px,0)";
           }
+        }
+      }
+
+      /* live scroll motion on the sponsor photo: inner parallax drift + zoom + tilt */
+      if(spImg && spFrame && !reduce){
+        var fr = spFrame.getBoundingClientRect();
+        if(fr.top < vh && fr.bottom > 0){
+          var s = ((vh - fr.top) / (vh + fr.height) - 0.5) * 2; /* -1 .. 1 */
+          var pty = (s * fr.height * 0.12).toFixed(1);          /* vertical drift */
+          var prot = (s * 1.6).toFixed(2);                      /* subtle tilt */
+          var psc = (1.06 + Math.abs(s) * 0.04).toFixed(3);     /* gentle zoom */
+          spImg.style.transform = "translateY(" + pty + "px) rotate(" + prot + "deg) scale(" + psc + ")";
         }
       }
       ticking = false;
@@ -778,5 +844,9 @@ footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,7vw,90px) 
   }
 })();
 </script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "daf15edea0d447849266ba4813518039"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>

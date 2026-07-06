@@ -3,3 +3,9 @@
 
 # redundant source screenshot (kept as yumewokatare.jpg)
 スクリーンショット*.png
+
+# build/deploy output (byte-copy of root index.html + image)
+publish/
+
+# generated QR assets (point at a temporary deploy URL)
+qr-renew-dream.*
